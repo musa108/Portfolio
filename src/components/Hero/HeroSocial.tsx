@@ -7,7 +7,7 @@ interface HeroSocialProps {}
 const HeroSocial: FC<HeroSocialProps> = ({}) => {
         return (
             <main className="">
-                <div className="flex flex-col items-center gap-10">
+                <div className="flex flex-col items-center gap-20">
                     <button >
                         <Link href={'https://twitter.com/nmanagi22'}>
                         <X sx={{color:"white", fontSize:"large"}}/>
