@@ -16,9 +16,8 @@ const Projects: FC<ProjectsProps> = ({}) => {
               alt="project image"
               className="xl:w-[565px] w-[256px] h-full transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 duration-300"
             />
-            <div className="absolute xl:top-12 top-3 left-3 flex flex-col justify-between items-start xl:gap-52 gap-20 ">
-              <h3 className=" font-bold max-xl:text-sm">{project.name}</h3>
-              <p className=" uppercase max-xl:text-sm">{project.TechUsed}</p>
+            <div className="py-4 text-center text-gray-500 projectName">
+              <h3 className=" xl:text-2xl font-bold text-xl">{project.name}</h3>
             </div>
           </Card>
         </Link>

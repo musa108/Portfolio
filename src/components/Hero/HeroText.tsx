@@ -9,9 +9,9 @@ const HeroText: FC<HeroTextProps> = ({}) => {
             <main className=" flex justify-center items-center">
                 <TypeAnimation
                 //  style={{ whiteSpace: 'pre-line',display: 'block',fontSize:'2.5rem',color:"white",width:"600px" }}
-                 className=' animatedText block xl:text-5xl text-2xl text-white xl:w-[600px] w-[300px] leading-loose'
+                 className=' animatedText block xl:text-5xl text-2xl text-white xl:w-[600px] w-[312px] leading-loose'
                  sequence={[
-                 'Hello,My is Name Musa Umaru,I am Frontend Developer And I love turning ideas into code and creating innovative solutions.',
+                 'Hello,My Name is Musa Umaru,I am Frontend Developer And I love turning ideas into code and creating innovative solutions.',
                  ]}
                  
                 //  repeat={Infinity}
