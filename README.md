@@ -10,3 +10,5 @@
 
 - framer motion
 
+- lottiefiles
+
