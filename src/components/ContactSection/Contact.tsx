@@ -28,7 +28,7 @@ const Contact: FC<ContactProps> = ({}) => {
       </button>
       <div className="flex items-center gap-20">
         <button>
-          <Link href={"https://twitter.com/nmanagi22"}>
+          <Link href={"https://twitter.com/zaheerdev"}>
             <X sx={{ color: "white", fontSize: "large" }} />
           </Link>
         </button>

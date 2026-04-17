@@ -1,7 +1,8 @@
 "use client"
 import type { FC } from "react";
 import aboutAnime from '@/assets/images/AnimeAbout.json'
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 interface AboutTextProps {}
 
