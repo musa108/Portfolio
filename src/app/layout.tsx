@@ -18,9 +18,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`${inter.className} relative min-h-screen selection:bg-purple-500/30 selection:text-white`}>
+        {/* Ambient Background Glows */}
+        <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+          <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-600/10 blur-[120px]"></div>
+          <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/10 blur-[120px]"></div>
+        </div>
+        
         <NavBar />
-        <main>{children}</main>
+        <main className="relative z-0">{children}</main>
         <Footer />
       </body>
     </html>

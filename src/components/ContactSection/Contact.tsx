@@ -21,10 +21,12 @@ const Contact: FC<ContactProps> = ({}) => {
         <TypeAnimation sequence={["Ready to build something amazing?", 2000, ""]} className="text-gray-400 text-xl font-normal normal-case tracking-normal mt-2 block" />
       </h1>
       <button
-        className=" rounded-xl py-2 px-8 bg-white hover:bg-gray-500 hover:text-white"
+        className="relative group rounded-full py-3 px-10 bg-slate-800 text-white font-semibold tracking-widest uppercase overflow-hidden border border-slate-700 hover:border-slate-500 transition-all duration-300"
         onClick={openEmailClient}
       >
-        Contact Me
+        <span className="relative z-10">Contact Me</span>
+        <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-sm"></div>
+        <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
       </button>
       <div className="flex items-center gap-20">
         <button>
