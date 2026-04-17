@@ -8,10 +8,10 @@ const HeroText: FC<HeroTextProps> = ({}) => {
         return (
             <main className=" flex justify-center items-center">
                 <TypeAnimation
-                //  style={{ whiteSpace: 'pre-line',display: 'block',fontSize:'2.5rem',color:"white",width:"600px" }}
-                 className=' animatedText block xl:text-5xl text-2xl text-white xl:w-[600px] w-[312px] leading-loose'
+                 style={{ whiteSpace: 'pre-line' }}
+                 className='animatedText block xl:text-6xl text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 xl:w-[700px] w-[350px] leading-tight drop-shadow-lg'
                  sequence={[
-                 'Hello,My Name is Musa Umaru,I am Frontend Developer And I love turning ideas into code and creating innovative solutions.',
+                 "Hello, I'm Musa Umaru.\nDriven Frontend Developer crafting beautiful, high-performance web experiences.",
                  ]}
                  
                 //  repeat={Infinity}

@@ -10,14 +10,14 @@ const Projects: FC<ProjectsProps> = ({}) => {
     <main className="flex justify-center gap-8 items-center flex-wrap">
       {projects.map((project) => (
         <Link key={project.id} href={`${project.Link}`}>
-          <Card className="relative rounded-xl cursor-text">
+          <Card className="relative rounded-2xl cursor-pointer bg-slate-800/60 backdrop-blur-sm border border-slate-700/50 overflow-hidden group hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] transition-all duration-300">
             <Image
               src={project.image}
-              alt="project image"
-              className="xl:w-[565px] w-[256px] h-full transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 duration-300"
+              alt={project.name}
+              className="xl:w-[565px] w-[256px] h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="py-4 text-center text-gray-500 projectName">
-              <h3 className=" xl:text-2xl font-bold text-xl">{project.name}</h3>
+            <div className="absolute inset-x-0 bottom-0 py-6 text-center bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent projectName opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <h3 className="xl:text-2xl font-bold text-xl text-white tracking-widest">{project.name}</h3>
             </div>
           </Card>
         </Link>
