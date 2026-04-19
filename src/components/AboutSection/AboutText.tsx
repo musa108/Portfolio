@@ -1,4 +1,5 @@
 "use client"
+import { motion } from "framer-motion";
 import type { FC } from "react";
 import aboutAnime from '@/assets/images/AnimeAbout.json'
 import dynamic from "next/dynamic";
@@ -8,19 +9,35 @@ interface AboutTextProps {}
 
 const AboutText: FC<AboutTextProps> = ({}) => {
   return (
-    <main className="flex max-xl:flex-col-reverse justify-center gap-6 items-center mt-16 ">
-      <section className="xl:w-[600px] w-[365px] space-y-4">
-        <h1 className="xl:text-2xl text-xl text-white w-full uppercase leading-relaxed tracking-wide font-semibold">
-          I am a passionate software developer based in
-          Nigeria. I thrive on translating complex ideas into elegant, user-centric interfaces where innovation meets functionality.
+    <main className="flex max-xl:flex-col-reverse justify-center gap-12 items-center mt-16 min-h-[60vh]">
+      <motion.section 
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="xl:w-[700px] w-[365px] space-y-6"
+      >
+        <h1 className="xl:text-4xl text-2xl text-white w-full uppercase leading-snug tracking-wider font-bold">
+          Architecting robust digital solutions with technical precision and creative vision.
         </h1>
-        <p className="xl:text-lg text-base text-gray-300 w-full leading-loose">
-          Specializing in the modern tech stack—React, Next.js, and Tailwind CSS—with strong foundations in JavaScript, TypeScript, and Python. I love exploring new technologies and building scalable, innovative digital solutions.
-        </p>
-      </section>
-      <section className=" w-[400px] h-full">
+        <div className="space-y-4 text-gray-300">
+            <p className="xl:text-xl text-lg leading-relaxed">
+                As a Software Engineer based in Nigeria, I specialize in building scalable, real-time applications that deliver exceptional user experiences. I bridge the gap between complex backend logic and seamless frontend interfaces.
+            </p>
+            <p className="xl:text-lg text-base leading-relaxed text-slate-400">
+                With expertise in the React ecosystem (Next.js, TypeScript, Tailwind) and a strong foundation in modern engineering principles, I focus on writing clean, maintainable code that solves real-world problems.
+            </p>
+        </div>
+      </motion.section>
+      <motion.section 
+        initial={{ opacity: 0, scale: 0.8 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className=" w-[400px] h-full"
+      >
            <Lottie animationData={aboutAnime}/>
-      </section>
+      </motion.section>
     </main>
   );
 };
