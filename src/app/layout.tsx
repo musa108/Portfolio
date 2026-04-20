@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import ClientNav from "@/components/Header/ClientNav";
+import NavBar from "@/components/Header/Navbar";
 import Footer from "@/components/Footer/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -25,7 +25,7 @@ export default function RootLayout({
           <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/10 blur-[120px]"></div>
         </div>
         
-        <ClientNav />
+        <NavBar />
         <main className="relative z-0">{children}</main>
         <Footer />
       </body>
