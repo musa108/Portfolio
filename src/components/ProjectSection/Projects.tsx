@@ -1,3 +1,4 @@
+"use client";
 import type { FC } from "react";
 import { projects } from "./Data";
 import { Card } from "@mui/material";

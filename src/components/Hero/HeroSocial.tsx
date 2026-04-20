@@ -1,3 +1,4 @@
+"use client";
 import { GitHub, LinkedIn, X } from '@mui/icons-material';
 import Link from 'next/link';
 import type { FC } from 'react';
