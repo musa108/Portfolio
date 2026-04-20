@@ -9,13 +9,13 @@ interface AboutTextProps {}
 
 const AboutText: FC<AboutTextProps> = ({}) => {
   return (
-    <main className="flex max-xl:flex-col-reverse justify-center gap-12 items-center mt-16 min-h-[60vh]">
+    <main className="flex flex-col-reverse xl:flex-row justify-center gap-12 items-center mt-16 min-h-[60vh] px-8">
       <motion.section 
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="xl:w-[700px] w-[365px] space-y-6"
+        className="xl:w-[700px] w-full space-y-6"
       >
         <h1 className="xl:text-4xl text-2xl text-white w-full uppercase leading-snug tracking-wider font-bold">
           Architecting robust digital solutions with technical precision and creative vision.
@@ -34,7 +34,7 @@ const AboutText: FC<AboutTextProps> = ({}) => {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className=" w-[400px] h-full"
+        className="w-full max-w-[400px] h-full"
       >
            <Lottie animationData={aboutAnime}/>
       </motion.section>
