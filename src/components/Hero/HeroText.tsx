@@ -14,7 +14,7 @@ const HeroText: FC<HeroTextProps> = ({}) => {
                 className=" flex justify-center items-center"
             >
                 <div className="space-y-4">
-                    <h1 className="animatedText block xl:text-7xl text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 xl:w-[800px] w-[350px] leading-tight drop-shadow-2xl">
+                    <h1 className="animatedText block xl:text-7xl text-4xl font-extrabold text-transparent bg-clip-text blue-400 via-purple-500 to-pink-500 xl:w-[800px] w-[350px] leading-tight drop-shadow-2xl">
                         Musa Umaru
                     </h1>
                     <TypeAnimation
