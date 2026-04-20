@@ -18,12 +18,15 @@ body {
 }
 .logo {
   font-family: "Pacifico", cursive;
-  background: blue;
+  background: linear-gradient(to right, #2563eb, #60a5fa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .animatedText {
   font-family: 'Outfit', sans-serif;
+  background: linear-gradient(to right, #2563eb, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .about{
   background-image: url('/src/assets/images/AboutBG.gif');
