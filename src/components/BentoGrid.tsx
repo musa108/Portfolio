@@ -9,7 +9,7 @@ interface BentoGridProps {
 
 export const BentoGrid = ({ children, className }: BentoGridProps) => {
   return (
-    <div className={`grid grid-cols-1 md:grid-cols-3 gap-4 max-w-7xl mx-auto ${className}`}>
+    <div className={`grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto p-4 ${className}`}>
       {children}
     </div>
   );
@@ -34,22 +34,23 @@ export const BentoGridItem = ({
     <motion.div
       whileHover={{ y: -5 }}
       transition={{ duration: 0.3 }}
-      className={`row-span-1 rounded-3xl group/bento hover:shadow-xl transition duration-200 glass-morphism p-4 flex flex-col justify-between space-y-4 ${className}`}
+      className={`row-span-1 rounded-[2.5rem] group/bento hover:shadow-2xl hover:shadow-black/5 transition duration-300 bg-gray-50/50 border border-gray-100 p-6 flex flex-col justify-between space-y-6 ${className}`}
     >
-      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-2xl overflow-hidden bg-white/5 border border-white/10">
+      <div className="flex flex-1 w-full h-full min-h-[10rem] rounded-[2rem] overflow-hidden bg-white border border-gray-50 shadow-sm">
         {header}
       </div>
-      <div className="group-hover/bento:translate-x-2 transition duration-200">
-        <div className="flex items-center gap-2 mb-2">
-          {icon}
-          <div className="font-bold text-lg text-white">
+      <div className="group-hover/bento:translate-x-1 transition duration-300">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="text-gray-400">{icon}</div>
+          <div className="font-bold text-xl text-[#1a1a1a]">
             {title}
           </div>
         </div>
-        <div className="font-normal text-sm text-slate-400">
+        <div className="font-medium text-sm text-gray-500 leading-relaxed">
           {description}
         </div>
       </div>
     </motion.div>
   );
 };
+

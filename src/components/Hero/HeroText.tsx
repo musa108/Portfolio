@@ -1,73 +1,64 @@
 "use client"
 import { motion } from "framer-motion";
 import type { FC } from 'react';
+import Image from "next/image";
 
 const HeroText: FC = () => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.4,
-      }
-    }
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 30 },
-    show: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { 
-        duration: 1.2, 
-        ease: [0.25, 0.1, 0.25, 1.0] 
-      } 
-    }
-  };
-
   return (
-    <motion.div 
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="flex flex-col items-center justify-center text-center px-4 max-w-5xl"
-    >
-      <motion.span 
-        variants={item}
-        className="text-amber-500 font-medium tracking-[0.3em] uppercase text-xs mb-6"
+    <div className="flex flex-col items-center justify-center text-center py-20 px-6 max-w-4xl mx-auto">
+      {/* Profile Section */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative mb-10"
       >
-        Digital Craftsman & Engineer
-      </motion.span>
+        <div className="w-24 h-24 rounded-full bg-gray-200 overflow-hidden mb-4 ring-4 ring-gray-50 shadow-inner mx-auto">
+           {/* Placeholder for Profile Image */}
+           <div className="w-full h-full bg-gradient-to-br from-gray-300 to-gray-400"></div>
+        </div>
+        <div className="absolute top-16 -right-12 glass-morphism px-3 py-1 rounded-full text-[10px] font-bold shadow-sm border border-gray-100 flex items-center gap-1">
+          <span>Zaheer</span>
+          <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+        </div>
+      </motion.div>
       
-      <motion.h1 
-        variants={item}
-        className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tight mb-8 leading-[0.9]"
+      {/* Role */}
+      <motion.span 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="text-[10px] uppercase tracking-[0.4em] font-bold text-gray-400 mb-4"
       >
-        Humanizing <br /> 
-        <span className="text-gradient">Technology</span>
+        Software Engineer & Creative Developer
+      </motion.span>
+
+      
+      {/* Headline */}
+      <motion.h1 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="text-4xl md:text-6xl font-bold tracking-tight mb-12 text-[#1a1a1a] leading-[1.1]"
+      >
+        Building digital products, <br className="hidden md:block" /> 
+        brands, and experience.
       </motion.h1>
 
-      <motion.p 
-        variants={item}
-        className="text-slate-400 text-lg md:text-2xl max-w-2xl mx-auto leading-relaxed mb-12 font-medium"
+      {/* Buttons */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="flex flex-wrap justify-center gap-4"
       >
-        I build digital experiences that feel natural, responsive, and truly helpful. 
-        Focusing on the intersection of technical precision and human intuition.
-      </motion.p>
-
-      <motion.div variants={item} className="flex flex-wrap justify-center gap-6">
-        <a href="#projects" className="btn-primary">
-          Explore Work
-        </a>
-        <a href="#contact" className="px-8 py-3 rounded-full border border-amber-500/20 glass-morphism font-semibold text-amber-500 hover:bg-amber-500/5 transition-all">
-          Start a Conversation
-        </a>
+        <button className="btn-dark flex items-center gap-2">
+          Latest Projects
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+        </button>
       </motion.div>
-
-    </motion.div>
+    </div>
   );
 }
 
 export default HeroText;
-
+
+

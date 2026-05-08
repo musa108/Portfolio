@@ -1,61 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-color: #030712;
-  --accent-primary: #3b82f6;
-  --accent-secondary: #8b5cf6;
-  --accent-tertiary: #ec4899;
+  --background: #f2f2f2;
+  --foreground: #1a1a1a;
+  --surface: #ffffff;
+  --secondary: #4a4a4a;
+  --accent: #000000;
+  --border: rgba(0, 0, 0, 0.05);
 }
 
 * {
-  padding: 0;
   margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  background-color: var(--bg-color);
-  color: #f9fafb;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+.main-container {
+  @apply mx-auto max-w-[95%] lg:max-w-[1200px] bg-white rounded-[3rem] my-4 overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.03)];
+}
+
 @layer components {
-  .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
-  }
-  
   .glass-morphism {
-    background: var(--surface);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-orange-400 to-teal-400;
+    @apply text-black;
   }
 
-  .btn-primary {
-    @apply px-8 py-3 rounded-full bg-amber-500 text-black font-bold tracking-wide 
-    transition-all duration-300 hover:bg-amber-400 hover:scale-105 active:scale-95
-    shadow-[0_0_20px_rgba(245,158,11,0.3)];
+  .btn-pill {
+    @apply px-8 py-3 rounded-full font-semibold transition-all duration-300 active:scale-95;
   }
-}
 
-.logo {
-  font-family: 'Fraunces', serif;
-  font-weight: 800;
-  @apply text-gradient;
-}
+  .btn-dark {
+    @apply btn-pill bg-[#1a1a1a] text-white hover:bg-black;
+  }
 
-.animatedText {
-  @apply text-gradient;
+  .btn-light {
+    @apply btn-pill bg-white border border-gray-200 text-black hover:bg-gray-50;
+  }
 }
 
 /* Custom Scrollbar */
@@ -64,16 +61,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: #d1d1d1;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: #b1b1b1;
 }
 
 /* Lenis Required Styles */
