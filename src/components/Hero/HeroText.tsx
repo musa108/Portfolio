@@ -28,7 +28,7 @@ const HeroText: FC = () => {
         animate={{ opacity: 1 }}
         className="text-[10px] uppercase tracking-[0.4em] font-bold text-gray-400 mb-4"
       >
-        Software Engineer & Creative Developer
+        Blockchain Engineer & Systems Architect
       </motion.span>
 
       
@@ -39,9 +39,11 @@ const HeroText: FC = () => {
         transition={{ delay: 0.2 }}
         className="text-4xl md:text-6xl font-bold tracking-tight mb-12 text-[#1a1a1a] leading-[1.1]"
       >
-        Building digital products, <br className="hidden md:block" /> 
-        brands, and experience.
+        Architecting decentralized <br className="hidden md:block" /> 
+        systems and high-performance <br className="hidden md:block" />
+        digital products.
       </motion.h1>
+
 
       {/* Buttons */}
       <motion.div 
