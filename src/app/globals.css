@@ -1,8 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg-color: #030712;
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-tertiary: #ec4899;
+}
 
 * {
   padding: 0;
@@ -11,28 +17,82 @@
 }
 
 body {
-  background-color: #0f172a; /* Slate 900 for a richer dark default */
-  color: #f8fafc;
-  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: #f9fafb;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  }
+  
+  .glass-morphism {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-orange-400 to-teal-400;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 rounded-full bg-amber-500 text-black font-bold tracking-wide 
+    transition-all duration-300 hover:bg-amber-400 hover:scale-105 active:scale-95
+    shadow-[0_0_20px_rgba(245,158,11,0.3)];
+  }
+}
+
 .logo {
-  font-family: "Pacifico", cursive;
-  background: linear-gradient(to right, #2563eb, #60a5fa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  @apply text-gradient;
 }
+
 .animatedText {
-  font-family: 'Outfit', sans-serif;
-  background: linear-gradient(to right, #2563eb, #60a5fa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  @apply text-gradient;
 }
-.about{
-  background-image: url('/src/assets/images/AboutBG.gif');
-  background-size: cover;
-  background-repeat: no-repeat;
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
-.projectName{
-  font-family: "Pacifico", cursive;
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Lenis Required Styles */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }

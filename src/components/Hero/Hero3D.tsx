@@ -1,47 +1,71 @@
 "use client";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Float, MeshDistortMaterial } from "@react-three/drei";
-import { useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Points, PointMaterial } from "@react-three/drei";
+import { useRef, useState, useMemo } from "react";
 import * as THREE from 'three';
 
-function AnimatedSphere() {
-  const sphereRef = useRef<THREE.Mesh>(null);
+function ParticleField() {
+  const ref = useRef<THREE.Points>(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
-  useFrame((state) => {
-    if (sphereRef.current) {
-      sphereRef.current.rotation.x = state.clock.elapsedTime * 0.2;
-      sphereRef.current.rotation.y = state.clock.elapsedTime * 0.3;
+  // Generate random points
+  const points = useMemo(() => {
+    const p = new Float32Array(2000 * 3);
+    for (let i = 0; i < 2000; i++) {
+      p[i * 3] = (Math.random() - 0.5) * 10;
+      p[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      p[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    }
+    return p;
+  }, []);
+
+  useFrame((state: any) => {
+    if (ref.current) {
+      ref.current.rotation.x += 0.001;
+      ref.current.rotation.y += 0.001;
+      
+      // Subtle mouse tracking
+      const targetX = (state.mouse.x * 2);
+      const targetY = (state.mouse.y * 2);
+      ref.current.position.x += (targetX - ref.current.position.x) * 0.05;
+      ref.current.position.y += (targetY - ref.current.position.y) * 0.05;
     }
   });
 
+
   return (
-    <Float speed={2} rotationIntensity={1.5} floatIntensity={2}>
-      <mesh ref={sphereRef} scale={1.5}>
-        <icosahedronGeometry args={[1, 1]} />
-        <MeshDistortMaterial
-          color="#8b5cf6"
-          attach="material"
-          distort={0.4}
-          speed={2}
-          roughness={0.2}
-          metalness={0.8}
-          wireframe={true}
+    <group rotation={[0, 0, Math.PI / 4]}>
+      <Points ref={ref} positions={points} stride={3} frustumCulled={false}>
+        <PointMaterial
+          transparent
+          color="#3b82f6"
+          size={0.03}
+          sizeAttenuation={true}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
         />
-      </mesh>
-    </Float>
+      </Points>
+      <Points positions={points.slice(0, 500)} stride={3} frustumCulled={false}>
+        <PointMaterial
+          transparent
+          color="#ec4899"
+          size={0.05}
+          sizeAttenuation={true}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </Points>
+    </group>
   );
 }
 
 export default function Hero3D() {
   return (
-    <div className="w-[300px] h-[300px] xl:w-[500px] xl:h-[500px] animate-fade-in">
-      <Canvas camera={{ position: [0, 0, 4] }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[2, 2, 2]} intensity={2} color="#3b82f6" />
-        <directionalLight position={[-2, -2, -2]} intensity={1} color="#ec4899" />
-        <AnimatedSphere />
-        <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={2} />
+    <div className="w-full h-full absolute inset-0 -z-10">
+      <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+        <ParticleField />
       </Canvas>
     </div>
   );
 }
+

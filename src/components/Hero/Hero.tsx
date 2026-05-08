@@ -3,19 +3,22 @@ import HeroText from "./HeroText";
 import HeroSocial from "./HeroSocial";
 import Hero3D from "./Hero3D";
 
-interface HeroProps {}
-
-const Hero: FC<HeroProps> = () => {
+const Hero: FC = () => {
   return (
-    <main className="flex flex-col-reverse xl:flex-row items-center justify-between xl:px-28 px-8 xl:mt-20 mt-10 min-h-[80vh] relative z-10 w-full overflow-hidden">
-        <div className="flex xl:flex-row flex-col-reverse items-center justify-center gap-8 xl:gap-16 z-20">
-            <HeroSocial/>
-            <HeroText/>
+    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+      {/* 3D Background */}
+      <Hero3D />
+      
+      <div className="container mx-auto px-6 relative z-10 flex flex-col items-center">
+        <HeroText />
+        
+        <div className="absolute bottom-10 left-10 hidden xl:block">
+          <HeroSocial />
         </div>
-        <div className="z-10 xl:absolute xl:right-10 hidden md:block">
-            <Hero3D />
-        </div>
-    </main>
+      </div>
+    </section>
   );
 };
+
 export default Hero;
+
