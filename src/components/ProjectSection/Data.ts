@@ -1,8 +1,9 @@
 import centralMusic from '@/assets/images/CentralMusic.png'
-import logo from '@/assets/images/Logo.png'
-import solfinance from '@/assets/images/Solfinance.png'
-import heaalthCare from '@/assets/images/healthCare.png'
-import Gdlive from '@/assets/images/Gdlive.png'
+import AgentTown from '@/assets/images/AgentTown.png'
+import olubadan from '@/assets/images/olubadan.png'
+import LinkStore from '@/assets/images/LinkStore.png'
+import Xpay from '@/assets/images/Xpay.png'
+
 
 
 
@@ -18,31 +19,31 @@ interface project {
 export const projects: project[] = [
   {
     id: 1,
-    image: logo,
-    name: "LOGO",
-    Link: "https://logo-blush.vercel.app/",
-    Description: "A sophisticated logo design and branding platform.",
+    image: olubadan,
+    name: "OLUBADAN",
+    Link: "https://www.olubadanofibadan.com/",
+    Description: " The official website for the Olubadan of Ibadan.",
   },
   {
     id: 2,
-    image: solfinance,
-    name: "SOLFINANCE",
-    Link: "https://solfinance.netlify.app/",
-    Description: "Decentralized finance dashboard with real-time analytics.",
+    image: LinkStore,
+    name: "LINKSTORE",
+    Link: "https://linkstore-kswp.vercel.app/",
+    Description: "linkstore is a platfform for nigerian social media vendors.",
   },
   {
     id: 3,
-    image: heaalthCare,
-    name: "HEALTH CARE",
+    image: Xpay,
+    name: "XPAY",
     Link: "https://health-care-app-five.vercel.app/",
-    Description: "Patient management system with seamless scheduling.",
+    Description: "Xpay is a smart wallet for students in nigeria",
   },
   {
     id: 4,
-    image: Gdlive,
-    name: "GD LIVE",
-    Link: "https://gdlive-app.vercel.app/",
-    Description: "Real-time live streaming platform for creators.",
+    image: AgentTown,
+    name: "AGENT TOWN",
+    Link: "https://agent-town-kappa.vercel.app/",
+    Description: "AI agent simulation town",
   },
   {
     id: 5,
@@ -51,4 +52,4 @@ export const projects: project[] = [
     Link: "https://central-music.vercel.app/",
     Description: "Modern music streaming experience with high-fidelity audio.",
   },
-];
+];
