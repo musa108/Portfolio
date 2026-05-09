@@ -1,8 +1,8 @@
 import centralMusic from '@/assets/images/CentralMusic.png'
-import AgentTown from '@/assets/images/AgentTown.png'
-import olubadan from '@/assets/images/olubadan.png'
-import LinkStore from '@/assets/images/LinkStore.png'
-import Xpay from '@/assets/images/Xpay.png'
+import AgentTown from '@/assets/images/agent-town.png'
+import olubadan from '@/assets/images/olubabdan.png'
+import LinkStore from '@/assets/images/linkstore.png'
+import Xpay from '@/assets/images/xpay.png'
 
 
 
