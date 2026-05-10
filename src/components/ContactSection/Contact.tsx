@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Mail, MessageCircle } from "lucide-react";
 
 const Contact: FC = () => {
+  const year = new Date().getFullYear();
   return (
     <section className="py-32 px-10 border-t border-gray-100" id="contact">
       <div className="container mx-auto max-w-4xl text-center">
@@ -36,14 +37,14 @@ const Contact: FC = () => {
             <Mail size={16} />
             Email Zaheer
           </a>
-          <a href="https://wa.me/2340000000000" className="btn-light flex items-center gap-2">
+          <a href="https://wa.me/2349059219035" className="btn-light flex items-center gap-2">
             <MessageCircle size={16} />
             WhatsApp
           </a>
         </motion.div>
         
         <div className="mt-40 pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-           <span>© 2024 ZAHEER. All rights reserved.</span>
+           <span>© {year} ZAHEER. All rights reserved.</span>
            <div className="flex gap-4">
               <a href="https://www.linkedin.com/in/musa-umaru-470a8a230/" target="_blank" className="hover:text-black transition-colors">Linkedin</a>
               <a href="https://twitter.com/zaheerdev" target="_blank" className="hover:text-black transition-colors">X</a>
