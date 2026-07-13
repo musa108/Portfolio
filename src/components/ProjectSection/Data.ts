@@ -1,4 +1,4 @@
-import centralMusic from '@/assets/images/CentralMusic.png'
+import suiSentinel from '@/assets/images/sui-sentinel.png'
 import AgentTown from '@/assets/images/agent-town.png'
 import olubadan from '@/assets/images/olubabdan.png'
 import LinkStore from '@/assets/images/linkstore.png'
@@ -47,9 +47,10 @@ export const projects: project[] = [
   },
   {
     id: 5,
-    image: centralMusic,
-    name: "CENTRAL MUSIC",
-    Link: "https://central-music.vercel.app/",
-    Description: "Modern music streaming experience with high-fidelity audio.",
+    image: suiSentinel,
+    name: "SUI SENTINEL",
+    Link: "https://sui-sentinel-mu.vercel.app/",
+    Description: "Sui Sentinel is a comprehensive, AI-powered DeFi risk intelligence and on-chain compliance system designed for the Sui Blockchain. It acts as an autonomous guardian, monitoring on-chain activity, calculating risk metrics, proactively responding to threats in real-time, and permanently archiving audit reports to the Walrus Decentralised Storage Protocol.",
   },
 ];
+

@@ -4,12 +4,13 @@
 @tailwind utilities;
 
 :root {
-  --background: #f2f2f2;
+  --background: #f4f5f6;
   --foreground: #1a1a1a;
   --surface: #ffffff;
-  --secondary: #4a4a4a;
-  --accent: #000000;
-  --border: rgba(0, 0, 0, 0.05);
+  --secondary: #64748b;
+  --accent: #2563eb;
+  --border: rgba(0, 0, 0, 0.06);
+  --sage-green: #9aa896;
 }
 
 * {
@@ -27,32 +28,38 @@ body {
 }
 
 .main-container {
-  @apply mx-auto max-w-[95%] lg:max-w-[1200px] bg-white rounded-[3rem] my-4 overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.03)];
+  @apply mx-auto max-w-[98%] lg:max-w-[1400px] bg-[#f9fafb] rounded-[3rem] my-6 overflow-hidden shadow-[0_10px_50px_rgba(0,0,0,0.04)] border border-gray-200/50;
 }
 
 @layer components {
   .glass-morphism {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
   }
 
   .text-gradient {
-    @apply text-black;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-800;
   }
 
   .btn-pill {
-    @apply px-8 py-3 rounded-full font-semibold transition-all duration-300 active:scale-95;
+    @apply px-8 py-3 rounded-full font-semibold transition-all duration-300 active:scale-95 text-sm;
   }
 
   .btn-dark {
-    @apply btn-pill bg-[#1a1a1a] text-white hover:bg-black;
+    @apply btn-pill bg-[#2563eb] text-white hover:bg-blue-700 shadow-md hover:shadow-blue-500/20;
   }
 
   .btn-light {
-    @apply btn-pill bg-white border border-gray-200 text-black hover:bg-gray-50;
+    @apply btn-pill bg-white border border-gray-200 text-black hover:bg-gray-50 hover:border-gray-300;
   }
+}
+
+/* Vertical Text Utility */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
 }
 
 /* Custom Scrollbar */
@@ -92,4 +99,4 @@ html.lenis {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
-}
+}

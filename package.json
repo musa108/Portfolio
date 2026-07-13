@@ -30,7 +30,8 @@
     "three": "^0.160.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^20.19.43",
+    "@types/offscreencanvas": "^2019.7.3",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@types/three": "^0.184.1",

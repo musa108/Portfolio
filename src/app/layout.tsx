@@ -8,8 +8,8 @@ import CustomCursor from "@/components/CustomCursor";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Musa Umaru | Software Engineer",
-  description: "Software Engineer specializing in building scalable, user-centric web applications and high-performance digital experiences.",
+  title: "Zaheer | Blockchain Engineer & Systems Architect",
+  description: "Blockchain Engineer & Systems Architect specializing in decentralized applications, smart contracts, and high-performance web experiences.",
 };
 
 export default function RootLayout({
@@ -19,19 +19,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="light">
-      <body className={`${inter.className} relative min-h-screen selection:bg-gray-200 selection:text-black bg-[#f2f2f2] overflow-x-hidden`}>
+      <body className={`${inter.className} relative min-h-screen selection:bg-blue-100 selection:text-blue-900 bg-[#f4f5f6] overflow-x-hidden`}>
         <CustomCursor />
         <SmoothScroll>
           <div className="main-container">
             <NavBar />
             <main className="relative z-0">{children}</main>
-      
           </div>
         </SmoothScroll>
       </body>
     </html>
   );
 }
+
 
 
 

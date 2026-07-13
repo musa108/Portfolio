@@ -1,82 +1,88 @@
-"use client"
+"use client";
 import { motion } from "framer-motion";
 import type { FC } from "react";
-import { Blocks, Smartphone, Palette, Code } from "lucide-react";
+import { Blocks, Smartphone, Palette, Code2 } from "lucide-react";
 
 const services = [
   {
     title: "Blockchain Development",
-    description: "Building secure, decentralized applications and smart contracts with precision.",
-    icon: <Blocks size={24} />
+    description:
+      "Building secure, decentralized applications and smart contracts with precision.",
+    icon: <Blocks size={22} strokeWidth={1.5} />,
+    tag: "BLOCKCHAIN DEV",
   },
   {
     title: "Web & Mobile App",
-    description: "Transforming ideas into exceptional web and mobile app experiences.",
-    icon: <Smartphone size={24} />
+    description:
+      "Modern, responsive websites and apps that convert and scale.",
+    icon: <Smartphone size={22} strokeWidth={1.5} />,
+    tag: "WEB DESIGN",
   },
   {
     title: "Design & Creative",
-    description: "Crafting visually stunning designs that connect with your audience.",
-    icon: <Palette size={24} />
+    description:
+      "Building consistent design languages and systems that last.",
+    icon: <Palette size={22} strokeWidth={1.5} />,
+    tag: "DESIGN SYSTEMS",
   },
   {
     title: "Development",
-    description: "Bringing your vision to life with the latest technology and design trends.",
-    icon: <Code size={24} />
-  }
+    description:
+      "From concept to launch — developing digital products people love.",
+    icon: <Code2 size={22} strokeWidth={1.5} />,
+    tag: "PRODUCT DESIGN",
+  },
 ];
 
 const AboutText: FC = () => {
-  const skills = ["Next.js", "TypeScript", "Rust", "Solidity", "Node.js", "PostgreSQL"];
-
-
   return (
-    <div className="py-24 px-10" id="services">
-      <div className="text-center mb-20 max-w-4xl mx-auto">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-5xl font-bold mb-8 text-[#1a1a1a] leading-tight"
-        >
-          Dedicated to building high-performance <br /> web applications with elegant solutions.
-        </motion.h2>
-        
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
-          {skills.map((skill) => (
-            <span key={skill} className="px-4 py-2 rounded-full border border-gray-100 bg-gray-50/50 text-xs font-bold text-gray-500 uppercase tracking-widest">
-              {skill}
-            </span>
-          ))}
-        </motion.div>
-
-        <div className="w-full h-px bg-gray-100 relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-4">
-             <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Services</span>
-          </div>
+    <div className="py-20 px-6 md:px-14 bg-white" id="services">
+      {/* Section Header */}
+      <div className="mb-14">
+        <p className="text-[9px] font-extrabold tracking-[0.4em] text-gray-400 uppercase mb-3">
+          WHAT I DO
+        </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-none tracking-tight">
+            Design. Build. <span className="text-blue-600">Elevate.</span>
+          </h2>
+          <p className="text-sm text-gray-500 max-w-xs leading-relaxed">
+            End-to-end digital solutions tailored to your goals.
+          </p>
         </div>
+        <div className="w-12 h-[2px] bg-blue-600 mt-6" />
       </div>
 
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      {/* Services Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {services.map((service, i) => (
-          <motion.div 
+          <motion.div
             key={i}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="flex flex-col items-start text-left"
+            viewport={{ once: true }}
+            className="group flex flex-col gap-5 p-6 rounded-2xl border border-gray-100 bg-gray-50/50 hover:bg-white hover:shadow-lg hover:shadow-gray-100 transition-all duration-400 cursor-default"
           >
-            <div className="mb-6 text-gray-400">
+            {/* Tag */}
+            <p className="text-[9px] font-extrabold tracking-[0.35em] text-blue-500 uppercase">
+              {service.tag}
+            </p>
+
+            {/* Icon */}
+            <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
               {service.icon}
             </div>
-            <h3 className="text-lg font-bold mb-4 text-gray-900">{service.title}</h3>
-            <p className="text-sm text-gray-500 leading-relaxed">
-              {service.description}
-            </p>
+
+            {/* Title & Description */}
+            <div>
+              <h3 className="text-base font-bold text-gray-900 mb-2">
+                {service.title}
+              </h3>
+              <p className="text-xs text-gray-500 leading-relaxed">
+                {service.description}
+              </p>
+            </div>
           </motion.div>
         ))}
       </div>
@@ -85,5 +91,3 @@ const AboutText: FC = () => {
 };
 
 export default AboutText;
-
-
