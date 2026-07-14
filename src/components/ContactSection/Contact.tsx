@@ -205,8 +205,6 @@ const Contact: FC = () => {
                   href: "https://www.linkedin.com/in/musa-umaru-470a8a230/",
                 },
                 { label: "GitHub", href: "https://github.com/musa108" },
-                { label: "Dribbble", href: "#" },
-                { label: "Behance", href: "#" },
               ].map((link) => (
                 <li key={link.label}>
                   <a

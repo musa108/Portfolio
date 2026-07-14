@@ -2,12 +2,9 @@
 import { motion } from "framer-motion";
 
 const brands = [
-  { name: "NEXORA", icon: "⬡" },
-  { name: "ARCHEON", icon: "△" },
-  { name: "FINOVO", icon: "◈" },
-  { name: "AUDIOMI", icon: "◎" },
-  { name: "Lumina", icon: "○" },
-  { name: "vertex", icon: "◇" },
+  { name: "CREASTECH", icon: "⬡" },
+  { name: "Olubadan Palace", icon: "○" },
+  { name: "LInkstore", icon: "◇" },
 ];
 
 export default function TestimonialsAndStats() {
@@ -60,8 +57,8 @@ export default function TestimonialsAndStats() {
               J
             </div>
             <div>
-              <p className="text-white font-bold text-sm">Jessica Parker</p>
-              <p className="text-white/70 text-xs">Product Director, Finovo</p>
+              <p className="text-white font-bold text-sm">Hajji Lookman</p>
+              <p className="text-white/70 text-xs">Magaji Toki, Ibadan</p>
             </div>
           </div>
 
@@ -121,7 +118,7 @@ export default function TestimonialsAndStats() {
           </div>
 
           <p className="text-[10px] text-gray-400 font-medium text-center">
-            BASED ON 47+ REVIEWS
+            BASED ON 7+ REVIEWS
           </p>
         </motion.div>
       </div>

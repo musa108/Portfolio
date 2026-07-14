@@ -33,7 +33,7 @@ export default function NavBar() {
             ZAHEER
           </span>
           <span className="text-[9px] font-bold text-gray-400 tracking-wider">
-            BLOCKCHAIN ARCHITECT
+            SOFTWARE ENGINEER
           </span>
         </div>
       </Link>

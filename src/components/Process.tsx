@@ -5,29 +5,24 @@ import robotHand from "@/assets/images/robot_hand.png";
 
 const steps = [
   {
-    icon: "⊙",
-    label: "DISCOVER",
-    desc: "Understanding your business, users, and goals.",
+    label: "REQUIREMENTS",
+    desc: "Gathering technical requirements and defining system constraints.",
   },
   {
-    icon: "⊕",
-    label: "DEFINE",
-    desc: "Research, analysis, and turning insights into strategy.",
-  },
-  {
-    icon: "✏",
     label: "DESIGN",
-    desc: "Wireframes, UI/UX, and bringing ideas to life.",
+    desc: "Architecting the system, data models, and API specifications.",
   },
   {
-    icon: "</>",
-    label: "DEVELOP",
-    desc: "Collaborating with developers for seamless execution.",
+    label: "IMPLEMENT",
+    desc: "Writing clean, maintainable, and scalable code.",
   },
   {
-    icon: "✓",
-    label: "DELIVER",
-    desc: "Testing, refining, and launching with confidence.",
+    label: "TEST",
+    desc: "Comprehensive testing to ensure reliability and performance.",
+  },
+  {
+    label: "DEPLOY",
+    desc: "Automated CI/CD pipelines for smooth cloud deployment.",
   },
 ];
 
@@ -38,10 +33,10 @@ export default function Process() {
         {/* Left: Text + Timeline */}
         <div className="lg:col-span-2">
           <p className="text-[9px] font-extrabold tracking-[0.4em] text-gray-400 uppercase mb-2">
-            MY PROCESS
+            ENGINEERING PROCESS
           </p>
           <p className="text-xs text-gray-400 font-medium mb-10">
-            A clear roadmap to success.
+            A structured approach to building scalable systems.
           </p>
 
           {/* Timeline */}

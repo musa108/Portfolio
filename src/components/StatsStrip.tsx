@@ -2,9 +2,9 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { number: "47+", label: "PROJECTS COMPLETED", icon: "⬡" },
-  { number: "31", label: "HAPPY CLIENTS", icon: "◎" },
-  { number: "5+", label: "YEARS EXPERIENCE", icon: "◈" },
+  { number: "7+", label: "PROJECTS COMPLETED", icon: "⬡" },
+  { number: "5+", label: "HAPPY CLIENTS", icon: "◎" },
+  { number: "3+", label: "YEARS EXPERIENCE", icon: "◈" },
   { number: "98%", label: "CLIENT SATISFACTION", icon: "△" },
 ];
 

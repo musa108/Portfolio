@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import zaheerPortrait from "@/assets/images/zaheer_portrait.png";
+import zaheerPortrait from "@/assets/images/zaheer-portrait.png";
 import robotProfile from "@/assets/images/robot_profile.png";
 
 const HeroText = () => {
@@ -10,7 +10,7 @@ const HeroText = () => {
       {/* Left Vertical Text Strip */}
       <div className="hidden lg:flex flex-col items-center justify-center w-14 shrink-0 border-r border-gray-200 py-12">
         <span className="vertical-text text-[9px] font-extrabold tracking-[0.4em] text-gray-400 uppercase select-none rotate-180">
-          DESIGNING TOMORROW. TODAY.
+          BUILDING TOMORROW. TODAY.
         </span>
       </div>
 
@@ -25,7 +25,7 @@ const HeroText = () => {
             transition={{ delay: 0.1 }}
             className="text-[9px] font-extrabold tracking-[0.35em] text-gray-400 uppercase mb-4"
           >
-            PROJECT
+            HI THERE
           </motion.span>
 
           {/* Greeting */}
@@ -55,7 +55,7 @@ const HeroText = () => {
             transition={{ delay: 0.25 }}
             className="text-[11px] font-extrabold tracking-[0.3em] text-gray-500 uppercase mb-6"
           >
-            BLOCKCHAIN ENGINEER &amp; SYSTEMS ARCHITECT
+            SOFTWARE ENGINEER &amp; SYSTEMS ARCHITECT
           </motion.p>
 
           {/* Divider */}
@@ -68,8 +68,9 @@ const HeroText = () => {
             transition={{ delay: 0.3 }}
             className="text-sm text-gray-500 leading-relaxed max-w-xs mb-10"
           >
-            I architect decentralized systems that combine human insight with
-            futuristic blockchain thinking.
+            Full Stack Software Engineer with 3+ years of experience building production-ready fintech,
+            AI, blockchain, and enterprise web applications. Experienced designing scalable frontend architectures,
+             building secure backend services, and delivering responsive user experiences.
           </motion.p>
 
           {/* Buttons */}
@@ -224,7 +225,7 @@ const HeroText = () => {
               aria-label="Dribbble"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" strokeWidth="2"/>
+                <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" strokeWidth="2" />
                 <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" />
               </svg>
             </a>
@@ -234,7 +235,7 @@ const HeroText = () => {
               aria-label="Behance"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M9.5 10.5a2 2 0 010 4H4V7h5a2 2 0 010 4m.5 0H4m6 4.5H4M16 6.5h6m-3 0a4 4 0 110 8 4 4 0 010-8z" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+                <path d="M9.5 10.5a2 2 0 010 4H4V7h5a2 2 0 010 4m.5 0H4m6 4.5H4M16 6.5h6m-3 0a4 4 0 110 8 4 4 0 010-8z" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
               </svg>
             </a>
           </div>
