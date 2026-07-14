@@ -35,7 +35,7 @@ export const projects: project[] = [
     id: 3,
     image: Xpay,
     name: "XPAY",
-    Link: "https://health-care-app-five.vercel.app/",
+    Link: "https://app.xpay.ng/login",
     Description: "Xpay is a smart wallet for students in nigeria",
   },
   {
