@@ -1,0 +1,33 @@
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .entrance .sun-mark {
+    transform: translate(calc(var(--pointer-x, 0) * 19px), calc(var(--pointer-y, 0) * 15px));
+    transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+    animation: sun-breathe 6s ease-in-out infinite;
+  }
+
+  .entrance .margin-note {
+    transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .entrance .note-one { transform: translate(calc(var(--pointer-x, 0) * -13px), calc(var(--pointer-y, 0) * -9px)) rotate(-7deg); }
+  .entrance .note-two { transform: translate(calc(var(--pointer-x, 0) * -9px), calc(var(--pointer-y, 0) * -7px)) rotate(6deg); }
+  .scroll-invite svg { animation: nudge-down 1.7s ease-in-out infinite; }
+  .menu-button svg { transition: transform .28s cubic-bezier(.16,1,.3,1); }
+  .menu-button:hover svg { transform: rotate(14deg); }
+  .project-shelf > a { transition: background-color .3s ease, padding .35s cubic-bezier(.16,1,.3,1); }
+  .project-shelf > a:hover { background:#d9d1bf; padding-left:12px; }
+  .project-shelf > a svg { transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .project-shelf > a:hover svg { transform: translate(3px,-3px); }
+  .email { transition: color .3s ease, gap .3s cubic-bezier(.16,1,.3,1); }
+  .email:hover { color:#e7bf8e; gap:21px; }
+}
+
+@keyframes sun-breathe {
+  0%,100% { box-shadow: 0 0 0 rgba(173,81,61,0); }
+  50% { box-shadow: 0 0 30px rgba(173,81,61,.12); }
+}
+
+@keyframes nudge-down {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
