@@ -8,7 +8,9 @@ import rewind from "@/assets/images/status_block.png";
 import workspace from "@/assets/images/workspace.jpg";
 import xpay from "@/assets/images/xpay.png";
 
-export type Project = { slug: string; name: string; image?: StaticImageData; kicker: string; thought: string; summary: string; noticed: string; wondered: string; tried: string; learned: string; stack: string; status: string; highlights: string[]; liveUrl?: string; repoUrl?: string };
+export type Project = { slug: string; name: string; image?: StaticImageData; kicker: string; thought: string; summary: string; noticed: string; wondered: string; tried: string; learned: string; stack: string; status: string; highlights: string[]; liveUrl?: string; repoUrl?: string;
+  /** Optional, shown only when provided: never filled with guesses. */
+  role?: string; works?: string; remaining?: string; screens?: { src: StaticImageData; alt: string; caption?: string }[] };
 
 export const links = { email: "nmanagi23@gmail.com", github: "https://github.com/musa108", linkedin: "", resume: "/MUSA_UMARU-RESUME_Software-Engineering.pdf", domain: "https://zaheerdev.vercel.app/" };
 export const nowPlaying = "Rod Wave - Street Runner";
@@ -37,3 +39,16 @@ export const artifacts = [
   { title: "somewhere in Lagos", note: "the city, moving as usual", image: lagosStreet, alt: "A yellow Lagos bus on a city street" },
   { title: "a note I saved", note: "a reminder to keep building", image: personalNote, alt: "A saved message about staying focused on building" },
 ];
+
+export const process = [
+  { num: "01", title: "Notice", text: "Something feels unnecessarily difficult." },
+  { num: "02", title: "Imagine", text: "What if it worked another way?" },
+  { num: "03", title: "Research", text: "Stay with the question long enough." },
+  { num: "04", title: "Build", text: "Make a version that can be touched." },
+  { num: "05", title: "Learn", text: "See what breaks. Build again." },
+];
+export const aboutLines = {
+  intro: "I'm Musa. I'm usually somewhere between noticing a problem, imagining a different version of it, and trying to make that version real.",
+  outside: "Outside the screen: peace, family, music, football, ordinary Lagos evenings - and ideas that tend to stay with me until I try them.",
+};
+export const persistence = "A moving will eventually finds his luck.";
