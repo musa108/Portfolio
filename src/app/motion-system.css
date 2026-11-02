@@ -1,0 +1,78 @@
+/* ===== Motion system: one set of durations/easings (see theme.css tokens), transform + opacity only ===== */
+
+/* headline lines: always block-level so the layout never depends on the animation */
+.ln{display:block}
+
+.scroll-progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:70;background:var(--red);transform-origin:left;transform:scaleX(var(--scroll-p,0));pointer-events:none}
+
+@media (prefers-reduced-motion:no-preference){
+  /* lines rise into place, one after another */
+  .motion-ready [data-lines] .ln{overflow:hidden;padding:0 .1em .16em 0;margin-bottom:-.16em}
+  .motion-ready [data-lines] .ln>span{display:block;transform:translateY(112%);transition:transform 1.05s var(--ease-out);transition-delay:calc(var(--i,0) * 120ms)}
+  .motion-ready [data-lines].is-revealed .ln>span{transform:none}
+
+  /* children arrive in sequence (individual `translate` so existing rotations/transforms are untouched) */
+  .motion-ready [data-stagger]>*{opacity:0;translate:0 22px;transition:opacity .75s var(--ease-soft),translate .95s var(--ease-out);transition-delay:calc(var(--i,0) * 85ms)}
+  .motion-ready [data-stagger].is-revealed>*{opacity:1;translate:0 0}
+  [data-stagger]>:nth-child(1){--i:0}[data-stagger]>:nth-child(2){--i:1}[data-stagger]>:nth-child(3){--i:2}[data-stagger]>:nth-child(4){--i:3}[data-stagger]>:nth-child(5){--i:4}[data-stagger]>:nth-child(6){--i:5}[data-stagger]>:nth-child(7){--i:6}[data-stagger]>:nth-child(8){--i:7}[data-stagger]>:nth-child(9){--i:8}[data-stagger]>:nth-child(10){--i:9}
+
+  /* the process path draws itself */
+  .motion-ready [data-draw]{position:relative}
+  .motion-ready [data-draw]::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.7s var(--ease-out) .1s;pointer-events:none}
+  .motion-ready [data-draw].is-revealed::after{transform:scaleX(1)}
+
+  /* arrival: the intro card settles in once */
+  .room-intro:not([data-collapsed="1"]){animation:card-in .95s var(--ease-out) .3s both}
+  @keyframes card-in{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+
+  /* menu: panel eases down, links follow */
+  .room-nav.is-open{animation:nav-in .45s var(--ease-out) both}
+  .room-nav.is-open a{animation:nav-link .65s var(--ease-out) both;animation-delay:calc(var(--n,0) * 55ms + 90ms)}
+  .room-nav a:nth-child(1){--n:0}.room-nav a:nth-child(2){--n:1}.room-nav a:nth-child(3){--n:2}.room-nav a:nth-child(4){--n:3}.room-nav a:nth-child(5){--n:4}
+  @keyframes nav-in{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+  @keyframes nav-link{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+
+  /* project page: hero assembles on load (no JS needed) */
+  .case-hero>*{animation:rise-in 1s var(--ease-out) both}
+  .case-hero>:nth-child(1){animation-delay:.1s}.case-hero>:nth-child(2){animation-delay:.2s}.case-hero>:nth-child(3){animation-delay:.3s}.case-hero>:nth-child(4){animation-delay:.4s}.case-hero>:nth-child(5){animation-delay:.5s}
+  @keyframes rise-in{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+
+  /* links and arrows: small, consistent hover response */
+  .case-meta a svg,.case-contact svg,.case-next svg,.project-text a svg,.rewind a svg{transition:translate .3s var(--ease-out)}
+  .case-meta a:hover svg,.case-contact:hover svg,.case-next a:hover svg,.project-text a:hover svg,.rewind a:hover svg{translate:3px -3px}
+  .case-next a{transition:padding .45s var(--ease-out),background-color .3s var(--ease-soft)}
+  .case-next a:hover{padding-left:calc(9vw + 14px)}
+
+  /* route changes: old page eases out, new page rises in; shared project images glide between pages */
+  ::view-transition-old(root){animation:vt-out .26s var(--ease-soft) both}
+  ::view-transition-new(root){animation:vt-in .55s var(--ease-out) both}
+  ::view-transition-group(*){animation-duration:.6s;animation-timing-function:var(--ease-out)}
+  @keyframes vt-out{to{opacity:0;translate:0 -8px}}
+  @keyframes vt-in{from{opacity:0;translate:0 14px}}
+}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .scroll-progress{display:none}
+}
+
+/* ===== Project page: case-study structure ===== */
+.case-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 var(--s-6);margin:0 0 var(--s-8);padding:0;border-top:1px solid var(--line)}
+.case-meta>div{padding:var(--s-4) 0 var(--s-4);border-bottom:1px solid var(--line)}
+.case-meta dt{font:var(--fs-xs) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case-meta dd{margin:var(--s-2) 0 0;font-size:var(--fs-md);line-height:1.4}
+.case-meta a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.case-meta a:hover{color:var(--red)}
+.case-status{display:grid;grid-template-columns:1fr 1fr;gap:0 8vw;margin-top:var(--s-8);border-top:1px solid var(--line)}
+.case-status>div{padding:var(--s-5) 0 var(--s-6)}
+.case-status span{font:var(--fs-xs) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case-status p{font:var(--fs-lg)/1.35 var(--serif);margin:var(--s-3) 0 0}
+.case-screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s-5);margin-top:var(--s-8)}
+.case-screens img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.case-screens figcaption{margin-top:var(--s-2);font:var(--fs-xs) var(--mono);color:var(--muted)}
+.case-next{border-top:1px solid var(--line)}
+.case-next a{display:flex;align-items:center;gap:var(--s-5);padding:var(--s-8) 9vw;text-decoration:none;flex-wrap:wrap}
+.case-next span{font:var(--fs-xs) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:100%}
+.case-next strong{font:500 var(--fs-xl)/1 var(--serif);letter-spacing:-.04em}
+.case-next a:hover strong{color:var(--red)}
+.case-links:empty{display:none}
+@media (max-width:700px){.case-status{grid-template-columns:1fr}.case-next a{padding:var(--s-7) 7vw}.case-meta{margin-bottom:var(--s-7)}}
