@@ -1,41 +1,141 @@
-"use client";
-
 import Image from "next/image";
-import { Link } from "next-view-transitions";
-import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
-import { useState } from "react";
-import RoomExperience from "@/room/RoomExperience";
-import ThemeToggle from "@/components/ThemeToggle";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import ExperienceRoot from "@/experience/ExperienceRoot";
+import Reveal from "@/experience/Reveal";
 import Lines from "@/components/Lines";
-import { artifacts, links, notes, nowPlaying, process as method, projects, roles } from "@/content/site";
+import Showcase from "./Showcase";
+import { Link } from "next-view-transitions";
+import { KIND_LABEL, showStatus, aboutLines, engineeringSteps, lagosStreet, links, projects, roles, toolkit } from "@/content/site";
+
+const bySlug = (slugs: string[]) => slugs.map((s) => projects.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+const work = bySlug(["xpay", "olubadan", "leave-management-system", "linkstore"]);
+const systems = bySlug(["orkestra", "agent-town", "rewind"]);
 
 export default function Home() {
-  const [open, setOpen] = useState(false);
-  const rewindProject = projects.find((project) => project.slug === "rewind");
+  return (
+    <>
+      <ExperienceRoot />
+      <Reveal />
+      <main id="content">
+        {/* 00 */}
+        <section id="arrival" data-chapter="arrival" className="chapter chapter-arrival" aria-labelledby="arrival-title">
+          <p className="eyebrow" data-reveal>An interactive edition · Lagos, Nigeria</p>
+          <h1 id="arrival-title" data-lines><Lines>Musa<>Umaru</></Lines></h1>
+          <p className="role" data-reveal>Software Engineer <span>&amp;</span> Blockchain Engineer</p>
+          <p className="statement" data-reveal>I build software for the places where everyday systems create friction: payments, workflows, records, and intelligent agents.</p>
+          <p className="actions" data-reveal>
+            <a className="btn btn-solid" href="#work">Selected work <ArrowDown size={16} aria-hidden="true" /></a>
+            <a className="btn" href={links.resume} target="_blank" rel="noreferrer">Resume <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </p>
+          <a className="scroll-cue" href="#perspective"><span>Scroll</span><i aria-hidden="true" /></a>
+        </section>
 
-  return <main>
-    <header className="topbar">
-      <a className="wordmark" href="#entry" aria-label="Musa - beginning">MUSA<span>.</span></a>
-      <div className="header-actions">
-        <a className="work-shortcut" href="#work">here for the work</a>
-        <ThemeToggle />
-        <button className="menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="room-nav">
-          {open ? <X size={18} /> : <Menu size={18} />} <span>{open ? "close" : "explore"}</span>
-        </button>
-      </div>
-      <nav id="room-nav" className={open ? "room-nav is-open" : "room-nav"} aria-label="In this room" hidden={!open}>
-        {[['#me', 'me, briefly'], ['#process', 'how I think'], ['#made', "things I've made"], ['#sketchbook', 'sketchbook'], ['#work', 'the work']].map(([href, label]) => <a onClick={() => setOpen(false)} href={href} key={href}>{label}</a>)}
-      </nav>
-    </header>
+        {/* 01 */}
+        <section id="perspective" data-chapter="perspective" className="chapter chapter-perspective" aria-labelledby="perspective-title">
+          <div className="col col-right">
+            <p className="index" data-reveal>01 / Perspective</p>
+            <h2 id="perspective-title" data-lines><Lines>Noticing,<>imagining,</>making.</Lines></h2>
+            <div className="panel prose" data-reveal>
+              <p>{aboutLines.intro}</p>
+              <p>{aboutLines.outside}</p>
+            </div>
+            <figure className="photo" data-reveal>
+              <Image src={lagosStreet.src} alt={lagosStreet.alt} placeholder="blur" sizes="(max-width: 900px) 80vw, 24rem" />
+              <figcaption>{lagosStreet.caption}</figcaption>
+            </figure>
+          </div>
+        </section>
 
-    <RoomExperience />
+        {/* 02 */}
+        <section id="engineering" data-chapter="engineering" className="chapter chapter-engineering" aria-labelledby="engineering-title">
+          <div className="col">
+            <p className="index" data-reveal>02 / Engineering</p>
+            <h2 id="engineering-title" data-lines><Lines>How a problem<>becomes a system.</></Lines></h2>
+            <ol className="steps" data-stagger>
+              {engineeringSteps.map((s) => (
+                <li key={s.num} className="step panel">
+                  <span className="step-num" aria-hidden="true">{s.num}</span>
+                  <div><h3>{s.title}</h3><p>{s.text}</p><p className="evidence-line">{s.evidence}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-    <section id="me" className="me room-section"><p className="section-index">01 / the person</p><div className="me-grid"><div><p className="small-label" data-reveal>before the work</p><h2 data-lines><Lines>I spend a lot<>of time <em>inside</em></>my head.</Lines></h2></div><div className="me-copy" data-reveal><p>I&apos;m Musa. I&apos;m usually somewhere between noticing a problem, imagining a different version of it, and trying to make that version real.</p><p>Outside the screen: peace, family, music, football, ordinary Lagos evenings - and ideas that tend to stay with me until I try them.</p><div className="personal-list"><span>curious, quietly</span><span>Manchester United</span><span>somewhere in Lagos</span><span>always making notes</span></div></div></div><aside className="listening-note" aria-label="Currently listening to" data-reveal><span>currently listening to</span><strong>{nowPlaying}</strong></aside><div className="tape-note" data-reveal>Technology is the medium.<br /><strong>Imagination is the reason.</strong></div></section>
-    <section className="artifacts room-section" aria-labelledby="artifact-title"><p className="section-index">a few real things</p><h2 id="artifact-title" data-lines><Lines>Things that make<>the room feel <em>lived in.</em></></Lines></h2><div className="artifact-grid" data-stagger>{artifacts.map((artifact, index) => <figure key={artifact.title} className={`artifact artifact-${index + 1}`}><div className="artifact-image"><Image src={artifact.image} alt={artifact.alt} placeholder="blur" sizes="(max-width: 700px) 86vw, 30vw" /></div><figcaption><strong>{artifact.title}</strong><span>{artifact.note}</span></figcaption></figure>)}</div></section>
-    <section id="process" className="process room-section" aria-labelledby="process-heading"><p className="section-index">02 / a working method</p><h2 id="process-heading" data-lines><Lines>Most things begin<>with a <em>small discomfort.</em></></Lines></h2><div className="process-path" data-draw data-stagger>{method.map(({ num, title, text }) => <article className="process-step" data-process-step key={num}><span>{num}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
-    <section id="made" className="made room-section" aria-labelledby="made-heading"><div className="section-head"><p className="section-index">03 / artifacts</p><p className="small-label">things that were once only thoughts</p></div><h2 id="made-heading" data-lines><Lines>Things I&apos;ve<em>made.</em></Lines></h2>{projects.slice(0, 2).map((project, index) => <article className={`project-story project-${index + 1}`} key={project.name}><div className="project-image" data-parallax><Image src={project.image!} alt={`${project.name} project artifact`} placeholder="blur" style={{ viewTransitionName: `proj-${project.slug}` }} /></div><div className="project-text" data-reveal><p className="small-label">{project.kicker}</p><h3>{project.name}</h3><p className="project-thought">{project.thought}</p><p>{project.summary}</p><span className="built-with">Built with: {project.stack}</span><Link href={`/projects/${project.slug}`}>open the story <ArrowUpRight size={15} /></Link></div></article>)}{rewindProject && <article className="rewind"><div data-reveal><p className="small-label">{rewindProject.kicker}</p><h3>Rewind</h3><p>{rewindProject.summary}</p><Link href="/projects/rewind">the technical notes <ArrowUpRight size={15} /></Link></div><Image src={rewindProject.image!} alt="Rewind development artifact" placeholder="blur" data-parallax style={{ viewTransitionName: "proj-rewind" }} /><p className="rewind-scribble">built because<br />I was curious</p></article>}<div className="project-shelf" data-stagger data-reveal><p className="small-label">more things from the archive</p>{projects.filter((project) => !["olubadan", "xpay", "rewind"].includes(project.slug)).map((project) => <Link href={`/projects/${project.slug}`} key={project.slug}><span>{project.kicker}</span><strong>{project.name}</strong><ArrowUpRight size={17} /></Link>)}</div></section>
-    <section id="sketchbook" className="sketchbook room-section"><p className="section-index">04 / the sketchbook</p><div className="sketch-intro"><h2 data-lines><Lines>Unfinished<em>on purpose.</em></Lines></h2><p>Thoughts, loose ends, experiments and questions that have not yet become a thing. A small shelf that should keep changing.</p></div><div className="notes" data-stagger>{notes.map((note) => <article key={note.title}><span>{note.date}<b>{note.kind}</b></span><div><h3>{note.title}</h3><p>{note.text}</p></div><i>-&gt;</i></article>)}</div></section>
-    <section id="work" className="work room-section"><p className="section-index">05 / the formal version</p><div className="work-grid"><div><h2 data-lines><Lines>The work<>behind the <em>room.</em></></Lines></h2><p>For people who want the practical details: selected projects, experience and the tools I reach for when an idea needs structure.</p><div className="roles" data-stagger>{roles.map((role) => <article key={role.role}><span>{role.period}</span><h3>{role.role}</h3><strong>{role.place}</strong><p>{role.detail}</p></article>)}</div></div><div className="work-list"><p>I currently build mostly with</p><ul><li>TypeScript / React / Next.js</li><li>Node.js / NestJS / Python</li><li>PostgreSQL / MongoDB / Prisma</li><li>Docker / Ubuntu / Nginx</li><li>AI integrations / multi-agent systems</li></ul><a href={links.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>{links.linkedin.startsWith("http") && <a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>}<a href={links.resume} target="_blank" rel="noreferrer">If you need the formal version of me - resume</a></div></div></section>
-    <section id="contact" className="exit room-section"><p className="small-label">the door, whenever you need it</p><h2 data-lines><Lines>If something in this room<>made you <em>curious,</em></>say hello.</Lines></h2><a className="email" href={`mailto:${links.email}`}>{links.email} <ArrowUpRight /></a><footer><span>MUSA / 2026</span><span>It&apos;s possible. Don&apos;t stop building.</span></footer></section>
-  </main>;
+        {/* 03 */}
+        <section id="work" data-chapter="work" className="chapter chapter-work" aria-labelledby="work-title">
+          <p className="index" data-reveal>03 / Selected work</p>
+          <h2 id="work-title" data-lines><Lines>Things built,<>shipped, and <em>kept running.</em></></Lines></h2>
+          <p className="lede" data-reveal>Production systems, internal tools and products built end to end. Every project is labelled for what it is.</p>
+          <div className="showcases">{work.map((p, i) => <Showcase key={p.slug} project={p} index={i} />)}</div>
+        </section>
+
+        {/* 04 */}
+        <section id="systems" data-chapter="systems" className="chapter chapter-systems" aria-labelledby="systems-title">
+          <p className="index" data-reveal>04 / Systems and exploration</p>
+          <h2 id="systems-title" data-lines><Lines>Where I test<>ideas that <em>don&apos;t exist yet.</em></></Lines></h2>
+          <p className="lede" data-reveal>AI agents, orchestration, and low-level systems. These are hackathon builds and experiments, not production claims.</p>
+          <ul className="lab" data-stagger>
+            {systems.map((p, i) => (
+              <li key={p.slug} className="lab-row panel">
+                <span className="lab-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <div className="lab-main">
+                  <p className="showcase-meta"><span className="chip">{KIND_LABEL[p.kind]}</span>{showStatus(p) && <span className="chip chip-quiet">{p.status}</span>}</p>
+                  <h3>{p.name}</h3>
+                  <p>{p.summary}</p>
+                  <p className="stack">{p.stack}</p>
+                </div>
+                <p className="links">
+                  <Link href={`/projects/${p.slug}`}>Case study <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                  {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer">Live <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                  {p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noreferrer">Source <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 05 */}
+        <section id="experience" data-chapter="experience" className="chapter chapter-experience" aria-labelledby="experience-title">
+          <p className="index" data-reveal>05 / Experience and capabilities</p>
+          <h2 id="experience-title" data-lines><Lines>The formal<>version.</></Lines></h2>
+          <div className="two-col">
+            <div data-stagger>
+              <h3 className="sub">Experience</h3>
+              <ol className="roles">
+                {roles.map((r) => (
+                  <li key={r.role} className="panel">
+                    <p className="role-period">{r.period}{r.ended && <b>{r.ended}</b>}</p>
+                    <h4>{r.role}</h4>
+                    <p className="role-place">{r.place}</p>
+                    <p>{r.detail}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div data-stagger>
+              <h3 className="sub">Toolkit</h3>
+              <dl className="toolkit panel">
+                {toolkit.map((t) => <div key={t.group}><dt>{t.group}</dt><dd>{t.items}</dd></div>)}
+              </dl>
+              <p className="actions"><a className="btn btn-solid" href={links.resume} target="_blank" rel="noreferrer">Download resume <ArrowUpRight size={16} aria-hidden="true" /></a></p>
+            </div>
+          </div>
+        </section>
+
+        {/* 06 */}
+        <section id="contact" data-chapter="contact" className="chapter chapter-contact" aria-labelledby="contact-title">
+          <p className="index" data-reveal>06 / Contact</p>
+          <h2 id="contact-title" data-lines><Lines>If something here<>made you curious,</>say hello.</Lines></h2>
+          <a className="email" href={`mailto:${links.email}`} data-reveal>{links.email}<ArrowUpRight aria-hidden="true" /></a>
+          <p className="actions" data-reveal>
+            <a className="btn btn-solid" href={links.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="btn" href={links.resume} target="_blank" rel="noreferrer">Resume <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="btn" href={links.domain} target="_blank" rel="noreferrer">zaheerdev.vercel.app <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </p>
+          <footer className="foot"><span>Musa Umaru / 2026</span><a href="#arrival">Back to the start</a></footer>
+        </section>
+      </main>
+    </>
+  );
 }

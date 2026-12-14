@@ -3,8 +3,8 @@ import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { projects } from "@/content/site";
-import ThemeToggle from "@/components/ThemeToggle";
+import Reveal from "@/experience/Reveal";
+import { KIND_LABEL, projects } from "@/content/site";
 
 type PageProps = { params: { slug: string } };
 
@@ -22,31 +22,53 @@ export default function ProjectPage({ params }: PageProps) {
   if (!project) notFound();
   const next = projects[(index + 1) % projects.length];
   const meta: [string, React.ReactNode][] = [
+    ["Type", KIND_LABEL[project.kind]],
     ["Status", project.status],
     ["Built with", project.stack],
     ...(project.role ? [["My role", project.role] as [string, React.ReactNode]] : []),
-    ...(project.liveUrl ? [["Live", <a key="l" href={project.liveUrl} target="_blank" rel="noreferrer">visit the project <ArrowUpRight size={14} aria-hidden /></a>] as [string, React.ReactNode]] : []),
-    ...(project.repoUrl ? [["Source", <a key="r" href={project.repoUrl} target="_blank" rel="noreferrer">view the repository <ArrowUpRight size={14} aria-hidden /></a>] as [string, React.ReactNode]] : []),
+    ...(project.liveUrl ? [["Live", <a key="l" href={project.liveUrl} target="_blank" rel="noreferrer">Visit the project <ArrowUpRight size={14} aria-hidden="true" /></a>] as [string, React.ReactNode]] : []),
+    ...(project.repoUrl ? [["Source", <a key="r" href={project.repoUrl} target="_blank" rel="noreferrer">View the repository <ArrowUpRight size={14} aria-hidden="true" /></a>] as [string, React.ReactNode]] : []),
   ];
-  const story: [string, string][] = [["01 / I noticed", project.noticed], ["02 / I wondered", project.wondered], ["03 / I tried", project.tried], ["04 / I learned", project.learned]];
-  return <main className="case-study">
-    <header className="case-nav"><Link href="/#made"><ArrowLeft size={16} aria-hidden /> back to the room</Link><span>MUSA / project note</span><ThemeToggle /></header>
-    <section className="case-hero">
-      <p className="small-label">{project.kicker}</p>
-      <h1>{project.name}</h1>
-      <p>{project.thought}</p>
-      <dl className="case-meta" data-stagger>{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      {project.image ? <Image src={project.image} alt={`${project.name} project artifact`} priority style={{ viewTransitionName: `proj-${project.slug}` }} /> : <div className="case-image-placeholder">a work in progress</div>}
-    </section>
-    <section className="case-story">
-      <p className="section-index">the story so far</p>
-      <div className="story-grid" data-stagger>{story.map(([label, text]) => <article key={label}><span>{label}</span><p>{text}</p></article>)}</div>
-      {(project.works || project.remaining) && <div className="case-status" data-stagger>{project.works && <div><span>what works today</span><p>{project.works}</p></div>}{project.remaining && <div><span>what is still unfinished</span><p>{project.remaining}</p></div>}</div>}
-      <div className="build-notes" data-stagger><p className="small-label">a few things inside the build</p>{project.highlights.map((highlight) => <p key={highlight}>{highlight}</p>)}</div>
-      {project.screens && project.screens.length > 0 && <div className="case-screens" data-stagger>{project.screens.map((sc) => <figure key={sc.alt}><Image src={sc.src} alt={sc.alt} placeholder="blur" sizes="(max-width: 700px) 90vw, 46vw" />{sc.caption && <figcaption>{sc.caption}</figcaption>}</figure>)}</div>}
-      <p className="case-placeholder">A working record of the question, the build, and what it taught me.</p>
-      <Link href="/#contact" className="case-contact">ask about this project <ArrowUpRight size={16} aria-hidden /></Link>
-    </section>
-    <nav className="case-next" aria-label="Next project"><Link href={`/projects/${next.slug}`}><span>next project</span><strong>{next.name}</strong><ArrowUpRight size={22} aria-hidden /></Link></nav>
-  </main>;
+  const story: [string, string][] = [["The problem", project.noticed], ["The question", project.wondered], ["What I built", project.tried], ["What I learned", project.learned]];
+  return (
+    <div className="case" data-kind={project.kind}>
+      <Reveal />
+      <a className="skip-link" href="#content">Skip to content</a>
+      <header className="case-nav">
+        <Link href="/#work"><ArrowLeft size={16} aria-hidden="true" /> Back to the work</Link>
+        <span>Musa Umaru / project</span>
+      </header>
+      <main id="content">
+        <section className="case-hero" aria-labelledby="case-title">
+          <p className="index">{KIND_LABEL[project.kind]}</p>
+          <h1 id="case-title">{project.name}</h1>
+          <p className="case-thought">{project.thought}</p>
+          <dl className="case-meta" data-stagger>{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {project.image
+            ? <Image className="case-image" src={project.image} alt={`${project.name} project screenshot`} priority style={{ viewTransitionName: `proj-${project.slug}` }} />
+            : <div className="case-image case-private">Private or in-progress work: no public screenshots.</div>}
+        </section>
+        <section className="case-story" aria-label="Project story">
+          <div className="story-grid" data-stagger>{story.map(([label, text]) => <article key={label} className="panel"><h2>{label}</h2><p>{text}</p></article>)}</div>
+          {(project.works || project.remaining) && (
+            <div className="story-grid" data-stagger>
+              {project.works && <article className="panel"><h2>What works today</h2><p>{project.works}</p></article>}
+              {project.remaining && <article className="panel"><h2>What is unfinished</h2><p>{project.remaining}</p></article>}
+            </div>
+          )}
+          <div className="panel evidence-block" data-reveal>
+            <h2>Inside the build</h2>
+            <ul className="evidence">{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+          </div>
+          {project.screens && project.screens.length > 0 && (
+            <div className="case-screens" data-stagger>{project.screens.map((sc) => <figure key={sc.alt}><Image src={sc.src} alt={sc.alt} placeholder="blur" sizes="(max-width: 900px) 90vw, 46vw" />{sc.caption && <figcaption>{sc.caption}</figcaption>}</figure>)}</div>
+          )}
+          <p className="actions"><Link className="btn btn-solid" href="/#contact">Ask about this project <ArrowUpRight size={16} aria-hidden="true" /></Link></p>
+        </section>
+      </main>
+      <nav className="case-next" aria-label="Next project">
+        <Link href={`/projects/${next.slug}`}><span>Next project</span><strong>{next.name}</strong><ArrowUpRight size={26} aria-hidden="true" /></Link>
+      </nav>
+    </div>
+  );
 }
