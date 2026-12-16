@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ExperienceRoot from "@/experience/ExperienceRoot";
 import Reveal from "@/experience/Reveal";
 import Lines from "@/components/Lines";
+import CopyEmailButton from "@/components/CopyEmailButton";
 import Showcase from "./Showcase";
 import { Link } from "next-view-transitions";
 import { KIND_LABEL, showStatus, aboutLines, engineeringSteps, lagosStreet, links, projects, roles, toolkit } from "@/content/site";
@@ -129,6 +130,7 @@ export default function Home() {
           <h2 id="contact-title" data-lines><Lines>If something here<>made you curious,</>say hello.</Lines></h2>
           <a className="email" href={`mailto:${links.email}`} data-reveal>{links.email}<ArrowUpRight aria-hidden="true" /></a>
           <p className="actions" data-reveal>
+            <CopyEmailButton email={links.email} />
             <a className="btn btn-solid" href={links.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a className="btn" href={links.resume} target="_blank" rel="noreferrer">Resume <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a className="btn" href={links.domain} target="_blank" rel="noreferrer">zaheerdev.vercel.app <ArrowUpRight size={16} aria-hidden="true" /></a>

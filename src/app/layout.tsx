@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransitions } from "next-view-transitions";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/dm-sans";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/dm-mono/500.css";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 const title = "Musa Umaru — Software Engineer & Blockchain Engineer";
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website" },
 };
 
-export const viewport: Viewport = { colorScheme: "light", themeColor: "#f7efdd" };
+export const viewport: Viewport = { colorScheme: "dark", themeColor: "#090b10" };
 
 /** Enables hide-then-reveal only when motion is allowed and scripting works; CSS has a failsafe if hydration never runs. */
 const motionInit = "if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ready')";

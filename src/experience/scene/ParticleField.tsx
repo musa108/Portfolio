@@ -68,6 +68,7 @@ export function ParticleField({ tier }: { tier: Tier }) {
     u.uChapter.value = f;
     u.uTime.value = state.clock.elapsedTime;
     u.uMotion.value = reduced ? 0 : 1;
+    (u.uPointer.value as THREE.Vector2).set(smooth.current.x, -smooth.current.y);
     u.uScale.value = gl.getDrawingBufferSize(bufferSize).y / (2 * Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov) / 2));
     (u.uAccent.value as THREE.Vector3).set(...experience.accent);
     (u.uAccent2.value as THREE.Vector3).set(...experience.accent2);

@@ -9,6 +9,7 @@ const vertexShader = /* glsl */ `
   uniform float uScale;
   uniform float uSize;
   uniform float uMotion;
+  uniform vec2 uPointer;
   uniform vec3 uAccent;
   uniform vec3 uAccent2;
   uniform vec3 uInk;
@@ -31,17 +32,26 @@ const vertexShader = /* glsl */ `
     vec3 p = mix(a, b, lt);
 
     float swirl = sin(3.14159265 * lt) * uMotion;
-    p += vec3(sin(aSeed * 40.0 + uTime * 0.6), cos(aSeed * 53.0 + uTime * 0.5), sin(aSeed * 31.0 + uTime * 0.4)) * swirl * 1.1;
-    p += vec3(sin(uTime * 0.35 + aSeed * 30.0), cos(uTime * 0.3 + aSeed * 20.0), sin(uTime * 0.4 + aSeed * 10.0)) * 0.05 * uMotion;
+    p += vec3(sin(aSeed * 40.0 + uTime * 0.6), cos(aSeed * 53.0 + uTime * 0.5), sin(aSeed * 31.0 + uTime * 0.4)) * swirl * 1.15;
+    p += vec3(sin(uTime * 0.35 + aSeed * 30.0), cos(uTime * 0.3 + aSeed * 20.0), sin(uTime * 0.4 + aSeed * 10.0)) * 0.06 * uMotion;
 
+    // Gentle cursor-reactive displacement in view space.
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
-    gl_PointSize = max(1.0, uSize * (0.55 + aSeed * 0.95) * uScale / -mv.z);
+    vec2 pointerWorld = uPointer * vec2(4.2, 2.6);
+    vec2 diff = mv.xy - pointerWorld;
+    float dist = length(diff);
+    float push = smoothstep(2.2, 0.0, dist) * 0.38 * uMotion;
+    mv.xy += normalize(diff + vec2(0.0001)) * push;
+    mv.z += push * 0.4;
 
-    vec3 c = mix(uAccent, uAccent2, step(aSeed, 0.34));
-    c = mix(c, uInk, step(0.93, aSeed));
+    gl_Position = projectionMatrix * mv;
+    gl_PointSize = max(1.2, uSize * (0.45 + aSeed * 1.25) * uScale / -mv.z);
+
+    vec3 c = mix(uAccent, uAccent2, step(aSeed, 0.36));
+    c = mix(c, uInk, step(0.92, aSeed));
     vColor = c;
-    vAlpha = mix(0.92, 0.3, clamp((-mv.z - 7.0) / 7.0, 0.0, 1.0));
+    float twinkle = 0.78 + 0.22 * sin(uTime * (1.2 + aSeed * 2.2) + aSeed * 43.0) * uMotion;
+    vAlpha = mix(0.95, 0.28, clamp((-mv.z - 6.5) / 7.5, 0.0, 1.0)) * twinkle;
   }
 `;
 
@@ -51,7 +61,11 @@ const fragmentShader = /* glsl */ `
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
-    gl_FragColor = vec4(vColor, vAlpha * smoothstep(0.5, 0.28, d));
+    // Crisp bright core + soft luminous halo for additive blending on dark backgrounds.
+    float core = exp(-d * 10.0);
+    float halo = smoothstep(0.5, 0.04, d) * 0.55;
+    float intensity = core + halo;
+    gl_FragColor = vec4(vColor * (0.85 + core * 0.65), vAlpha * intensity);
   }
 `;
 
@@ -61,15 +75,17 @@ export function createParticleMaterial(): THREE.ShaderMaterial {
     fragmentShader,
     transparent: true,
     depthWrite: false,
+    blending: THREE.AdditiveBlending,
     uniforms: {
       uChapter: { value: 0 },
       uTime: { value: 0 },
       uScale: { value: 800 },
-      uSize: { value: 0.034 },
+      uSize: { value: 0.048 },
       uMotion: { value: 1 },
+      uPointer: { value: new THREE.Vector2() },
       uAccent: { value: new THREE.Vector3() },
       uAccent2: { value: new THREE.Vector3() },
-      uInk: { value: new THREE.Vector3(0.082, 0.075, 0.18) },
+      uInk: { value: new THREE.Vector3(0.92, 0.96, 1.0) },
     },
   });
 }

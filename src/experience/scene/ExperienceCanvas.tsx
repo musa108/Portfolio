@@ -35,17 +35,19 @@ function Ticker({ fps }: { fps: number }) {
 export default function ExperienceCanvas() {
   const tier = useExperience((s) => s.tier);
   const [adaptive] = useState(() => readOverrides().adaptive);
+  const [ready, setReady] = useState(false);
   const downgrade = useCallback((t: Tier) => experience.setTier(t), []);
   const giveUp = useCallback(() => experience.setMode("static", "performance"), []);
 
   return (
-    <div className="scene" aria-hidden="true">
+    <div className="scene" data-ready={ready ? "true" : "false"} aria-hidden="true">
       <Canvas
         frameloop="demand"
         dpr={[1, TIER_DPR[tier]]}
         camera={{ fov: 40, near: 0.1, far: 60, position: [0, 0, 10] }}
         gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
+          setReady(true);
           gl.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); experience.setMode("static", "context-lost"); });
         }}
       >
